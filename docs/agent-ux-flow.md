@@ -28,7 +28,7 @@ Server → [module.create, module.build, module.run, flow.create,
           graph.query, graph.add_edge, run.logs, ...]
 ```
 
-The agent sees **24 tools** organized by category. It reads the `system.health` tool to understand the current state:
+The agent sees **38 tools** organized by category. It reads the `system.health` tool to understand the current state:
 
 ```
 Agent → system.health()

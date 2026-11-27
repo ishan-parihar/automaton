@@ -21,7 +21,7 @@ crates/
 ├── automaton-build/        — Real cargo build integration, SDK auto-detection, extra deps, template system
 ├── automaton-worker/       — Worker daemon with pull loop (dequeue → compile → execute → complete)
 ├── automaton-scheduler/    — Cron expression validation + ticker + trigger persistence
-├── automaton-mcp/          — MCP server with 29 tools, real JSON schemas, all tools persist data
+├── automaton-mcp/          — MCP server with 38 tools, real JSON schemas, all tools persist data
 ├── automaton-postgres/     — Postgres backend via sqlx (PgPool, all CRUD operations)
 ├── automaton-api/          — Axum REST API server with 18+ CRUD endpoints
 ├── automaton-cli/          — CLI binary with 14 subcommands (including --pattern for templates)
@@ -72,7 +72,7 @@ docs/
 | CLI                      | ✅     | init, new (--pattern), build, run, list, show, graph, plan, execute, logs, retry, doctor, mcp                                           |
 | Integration tests        | ✅     | 10/10 passing (cron, flow engine, branches, loops)                                                                                      |
 | Postgres feature         | ✅     | Compiles with `--no-default-features --features postgres`                                                                               |
-| MCP tools total          | ✅     | 29 tools, all with real JSON schemas, all persist data                                                                                  |
+| MCP tools total          | ✅     | 38 tools, all with real JSON schemas, all persist data                                                                                  |
 
 ---
 
