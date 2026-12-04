@@ -110,12 +110,13 @@ impl BuildCache {
                         stripped[end_bracket + 2..].to_string(),
                     )
                 })
-            } else if line.starts_with("error:") {
-                Some(("error", None, line[6..].trim().to_string()))
-            } else if line.starts_with("warning:") {
-                Some(("warning", None, line[8..].trim().to_string()))
             } else {
-                None
+                line.strip_prefix("error:")
+                    .map(|s| ("error", None, s.trim().to_string()))
+                    .or_else(|| {
+                        line.strip_prefix("warning:")
+                            .map(|s| ("warning", None, s.trim().to_string()))
+                    })
             };
 
             if let Some((severity, code, message)) = sev_code_msg {

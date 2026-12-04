@@ -87,9 +87,9 @@ impl TestWorkspace {
         let base =
             std::env::temp_dir().join(format!("automaton-test-{}-{}", label, std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
-        std::fs::create_dir_all(&base.join("work")).unwrap();
-        std::fs::create_dir_all(&base.join("temp")).unwrap();
-        std::fs::create_dir_all(&base.join("cache")).unwrap();
+        std::fs::create_dir_all(base.join("work")).unwrap();
+        std::fs::create_dir_all(base.join("temp")).unwrap();
+        std::fs::create_dir_all(base.join("cache")).unwrap();
 
         let rt = AutoRuntime::new(RuntimeConfig {
             work_dir: base.join("work"),
@@ -501,7 +501,7 @@ fn test_shell_failure_step(pass: &mut u32, fail: &mut u32) {
 
 fn test_shell_dependency_order(pass: &mut u32, fail: &mut u32) {
     let ws = TestWorkspace::new("shell-deps");
-    let steps = vec![
+    let steps = [
         shell_step("step3", "echo 'three'", vec!["step2"]),
         shell_step("step1", "echo 'one'", vec![]),
         shell_step("step2", "echo 'two'", vec!["step1"]),

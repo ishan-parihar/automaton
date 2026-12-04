@@ -11,6 +11,8 @@ use automaton_core::*;
 use automaton_runtime::Runtime;
 use chrono::Utc;
 
+type ProgressCallback = Box<dyn Fn(usize, usize, &StepTelemetry) + Send + Sync>;
+
 pub struct FlowEngine;
 
 impl FlowEngine {
@@ -431,7 +433,7 @@ impl FlowEngine {
         runtime: &Runtime,
         build_cache_dir: &std::path::Path,
         failure_handler: Option<&str>,
-        progress_callback: Option<Box<dyn Fn(usize, usize, &StepTelemetry) + Send + Sync>>,
+        progress_callback: Option<ProgressCallback>,
     ) -> Result<(Vec<(String, serde_json::Value)>, Vec<StepTelemetry>)> {
         let mut results: HashMap<String, serde_json::Value> = HashMap::new();
         let mut completed = std::collections::HashSet::<String>::new();

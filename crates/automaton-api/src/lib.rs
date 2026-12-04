@@ -20,7 +20,6 @@ use automaton_core::DepRef;
 
 /// JWT auth middleware. If `AUTOMATON_JWT_SECRET` env var is set, validates
 /// Bearer tokens on all `/api/*` routes. If unset, allows all requests.
-
 async fn auth_middleware(
     request: axum::http::Request<Body>,
     next: middleware::Next,
@@ -72,12 +71,7 @@ async fn rate_limit_middleware(
 
 /// Create a router with all API endpoints, backed by the given DB and build cache dir.
 pub fn create_router(db: Arc<automaton_postgres::AutomatonDb>, data_dir: PathBuf) -> Router {
-    let build_cache_dir = data_dir.join("builds");
-    let app_state = AppState {
-        db,
-        build_cache_dir,
-        data_dir,
-    };
+    let app_state = AppState { db, data_dir };
 
     let max_concurrent = std::env::var("MAX_CONCURRENT_REQUESTS")
         .ok()
@@ -129,7 +123,6 @@ pub async fn serve(
 
 struct AppState {
     db: Arc<automaton_postgres::AutomatonDb>,
-    build_cache_dir: PathBuf,
     data_dir: PathBuf,
 }
 
